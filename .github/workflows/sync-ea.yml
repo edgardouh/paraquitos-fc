@@ -1,0 +1,46 @@
+# Lee las estadísticas del club en EA cada 10 minutos y las envía al sitio.
+# Configuración (una vez): Settings → Secrets and variables → Actions
+#   Variable  SITE_URL = https://tu-sitio.netlify.app
+#   Secret    SYNC_KEY = la misma llave que pusiste en Netlify
+name: Sincronizar EA
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: sync-ea
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+      - run: pip install -r scripts/requirements.txt
+      - name: Sincronizar
+        run: python scripts/sync_ea.py
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          SYNC_KEY: ${{ secrets.SYNC_KEY }}
+      # GitHub pausa los workflows programados tras 60 días sin actividad en el repo.
+      # Re-habilitarlo una vez al día evita que se detenga solo.
+      - name: Mantener activo
+        if: github.event_name == 'schedule'
+        run: |
+          if [ "$(date -u +%H)" = "05" ] && [ "$(date -u +%M)" -lt 10 ]; then
+            gh workflow enable sync-ea.yml --repo "${{ github.repository }}"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
