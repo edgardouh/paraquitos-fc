@@ -1,0 +1,16 @@
+{
+  "name": "paraquitos-fc-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "sync": "python scripts/sync_ea.py"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  },
+  "description": "Estadísticas en vivo de Paraquitos FC (EA FC Pro Clubs): rankings, partidos, análisis y alineación del día.",
+  "engines": {
+    "node": ">=20"
+  }
+}

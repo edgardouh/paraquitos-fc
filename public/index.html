@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Paraquitos FC · Estadísticas en vivo</title>
+  <meta name="description" content="Estadísticas, rankings, partidos y alineación del día de Paraquitos FC en Pro Clubs, actualizadas en vivo.">
+  <meta name="theme-color" content="#070605">
+  <meta property="og:title" content="Paraquitos FC · Elegancia y humildad">
+  <meta property="og:description" content="Estadísticas en vivo del club: rankings, partidos, análisis y alineación del día.">
+  <meta property="og:image" content="/assets/escudo-512.png">
+  <link rel="icon" href="/assets/escudo.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/escudo-64.png" sizes="64x64">
+  <link rel="apple-touch-icon" href="/assets/escudo-180.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/AerobSport-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"><img class="mark" src="/assets/escudo.svg" alt=""><div class="grain"></div></div>
+
+  <header class="topbar">
+    <a class="brand" href="#/"><img src="/assets/escudo.svg" alt=""><div><b>PARAQUITOS FC</b></div></a>
+    <p class="live" data-live="short"><i></i><span>Cargando…</span></p>
+  </header>
+
+  <div class="shell">
+    <aside class="side">
+      <a class="brand" href="#/"><img src="/assets/escudo.svg" alt="Escudo de Paraquitos FC"><div><b>PARAQUITOS FC</b><small>ELEGANCIA Y HUMILDAD</small></div></a>
+      <nav class="nav" id="nav" aria-label="Secciones"></nav>
+      <div class="side-foot"><p class="live" data-live><i></i><span>Cargando…</span></p></div>
+    </aside>
+    <main class="main" id="main">
+      <div class="view" id="view">
+        <div class="skeleton" style="height:420px"></div>
+        <div class="grid g4" style="margin-top:16px"><div class="skeleton" style="height:120px"></div><div class="skeleton" style="height:120px"></div><div class="skeleton" style="height:120px"></div><div class="skeleton" style="height:120px"></div></div>
+      </div>
+    </main>
+  </div>
+
+  <nav class="tabbar" id="tabbar" aria-label="Secciones"></nav>
+  <noscript><p style="padding:24px">Activa JavaScript para ver las estadísticas del club.</p></noscript>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
